@@ -1,0 +1,6 @@
+{
+  "name": "Neovian — Reservas Diretas para Pousadas",
+  "description": "Sites de alta conversão e automação de atendimento para pousadas aumentarem a ocupação e venderem reservas diretas sem comissões de OTAs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

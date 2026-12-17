@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-neovian-yellow: #FACC15;
+  --color-neovian-yellow-hover: #EAB308;
+  --color-neovian-ink: #111110;
+  --color-neovian-muted: #52525B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #111110;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Condensed display utility */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Editorial yellow marker highlight */
+.editorial-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding-inline: 0.04em;
+}
+
+.editorial-highlight::after {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.06em;
+  height: 0.28em;
+  background-color: #FACC15;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: neovian-highlight-draw 680ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+}
+
+@keyframes neovian-highlight-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Navigation underline */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: #FACC15;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Floating glass cards in Hero (compositor-only transform animations) */
+@keyframes neovian-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-0.5deg);
+  }
+}
+
+@keyframes neovian-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(1.4deg);
+  }
+  50% {
+    transform: translate3d(0, -13px, 0) rotate(0.4deg);
+  }
+}
+
+@keyframes neovian-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(0.6deg);
+  }
+}
+
+.hero-float-a {
+  animation: neovian-float-a 6.5s ease-in-out infinite;
+}
+
+.hero-float-b {
+  animation: neovian-float-b 7.8s ease-in-out 0.6s infinite;
+}
+
+.hero-float-c {
+  animation: neovian-float-c 7.1s ease-in-out 1.2s infinite;
+}
+
+.hero-float-a:hover,
+.hero-float-b:hover,
+.hero-float-c:hover {
+  animation-play-state: paused;
+}
+
+/* Minimalist custom cursor */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor input[type="range"] {
+    cursor: none !important;
+  }
+}
+
+/* Custom range slider styling on white + yellow accent */
+input[type="range"].neovian-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e4e4e7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].neovian-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #111110;
+  border: 3px solid #FACC15;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].neovian-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].neovian-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #111110;
+  border: 3px solid #FACC15;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .editorial-highlight::after {
+    transform: scaleX(1);
+    animation: none;
+  }
+
+  .nav-underline::after {
+    transition: none;
+  }
+
+  .hero-float-a,
+  .hero-float-b,
+  .hero-float-c {
+    animation: none;
+  }
+}
